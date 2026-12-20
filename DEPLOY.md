@@ -41,6 +41,18 @@ replaced with `REMOVED_DB_USER` placeholders since this repository is public.
 the base URL comes from the environment rather than the hard-coded fallback.
 That is what lets the same code serve any host without edits.
 
+### DATABASE_URL parsing
+
+`app/Config/Database.php` and `app/Compat/mysqli_pg.php` both build their
+connection settings from `DATABASE_URL`. They call `parse_url()` and read the
+query string separately — the database name comes from the path only.
+
+Do not "clean up" the URL with a regex such as
+`preg_replace('/[?&]channel_binding=require/', …)`: when `channel_binding` is
+the *first* query parameter (which is what the Neon API returns), that leaves
+`neondb&sslmode=require` behind as the database name and every query fails with
+`database "neondb&sslmode=require" does not exist`.
+
 ## Access
 
 - Panel: https://fxc-panel-v2.onrender.com/login
@@ -95,7 +107,10 @@ PHP extensions `pdo_pgsql pgsql mbstring intl zip curl opcache` (no mysqli).
 git push origin main
 ```
 
-Setting any Render environment variable also triggers a redeploy.
+> Environment variable changes on Render do **not** redeploy on their own — they
+> only take effect on the next deploy. Change the vars, then push an empty
+> commit (`git commit --allow-empty -m "redeploy" && git push`) or hit
+> *Manual Deploy* in the dashboard.
 
 ## Local faithful test
 
