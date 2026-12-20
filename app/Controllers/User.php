@@ -212,7 +212,8 @@ class User extends BaseController
             return redirect()->to('dashboard')->with('msgDanger', 'Access Denied!');
         }
         $model = new UserModel();
-        $data = $model->where('id_users !=', 1)->delete();
+        // Owner accounts (level 1) survive the reset — they are never deletable.
+        $data = $model->where('id_users !=', 1)->where('level !=', 1)->delete();
         return redirect()->back()->with('msgSuccess', 'System users reset completed.');
     }
 
@@ -263,16 +264,10 @@ class User extends BaseController
             return redirect()->back()->with('msgDanger', 'User not found.');
         }
 
-        // Owner cannot delete self
-        if ((int)$acting->level === 1 && (int)$acting->id_users === (int)$target->id_users) {
-            return redirect()->back()->with('msgWarning', 'You cannot delete your own account.');
-        }
-
-        // OWNER→OWNER restriction: only referrer Owner can delete a referred Owner
-        if ((int)$acting->level === 1 && (int)$target->level === 1) {
-            if (!$this->owner_can_delete_owner($acting, $target)) {
-                return redirect()->back()->with('msgWarning', 'Only the referrer Owner can delete this Owner account.');
-            }
+        // Owners (level 1) are never deletable — not by another Owner, not by an
+        // Admin, and not by a hand-crafted request to user/delete/{id}.
+        if ((int)$target->level === 1) {
+            return redirect()->back()->with('msgWarning', 'Owner accounts cannot be deleted.');
         }
 
         // Admin delete rules: only their referred Resellers; never delete Owner/Admin

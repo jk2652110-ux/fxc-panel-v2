@@ -293,6 +293,11 @@ table.table tbody tr:hover { background: rgba(0, 229, 160, 0.03) !important; }
                                         <a href="<?= site_url('user/' . $u->id_users) ?>" class="btn-action-edit">
                                             <i class="bi bi-pencil-square"></i> EDIT
                                         </a>
+                                        <?php if ((int) $u->level === 1) : ?>
+                                            <span class="btn-action-edit" style="opacity:.55;cursor:not-allowed;" title="Owner accounts cannot be deleted">
+                                                <i class="bi bi-shield-lock"></i> PROTECTED
+                                            </span>
+                                        <?php else : ?>
                                         <form action="<?= site_url('user/delete/' . $u->id_users) ?>" method="post" class="d-inline delete-form">
                                             <?= csrf_field() ?>
                                             <input type="hidden" name="_method" value="DELETE">
@@ -300,6 +305,7 @@ table.table tbody tr:hover { background: rgba(0, 229, 160, 0.03) !important; }
                                                 <i class="bi bi-trash"></i> DELETE
                                             </button>
                                         </form>
+                                        <?php endif; ?>
                                     </td>
                                 </tr>
                                 <?php endforeach; ?>
