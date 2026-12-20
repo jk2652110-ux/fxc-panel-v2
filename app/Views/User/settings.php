@@ -8,9 +8,9 @@
 .settings-body { padding: 20px; }
 .form-label { display: block; font-size: 11px; font-family: 'Space Mono', monospace; color: var(--muted); letter-spacing: .8px; text-transform: uppercase; margin-bottom: 6px; }
 .input-field { width: 100%; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); border-radius: 10px; color: var(--text); padding: 11px 14px; font-size: 14px; transition: .2s; margin-bottom: 14px; }
-.input-field:focus { outline: none; background: rgba(0,229,160,.05); border-color: rgba(0,229,160,.35); box-shadow: 0 0 0 3px rgba(0,229,160,.08); }
-.btn-save { padding: 11px 24px; background: linear-gradient(135deg,#00c88a,#00e5a0); border: none; border-radius: 10px; color: #040a06; font-weight: 700; font-size: 12px; font-family: 'Space Mono', monospace; cursor: pointer; transition: .2s; }
-.btn-save:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(0,229,160,.2); }
+.input-field:focus { outline: none; background: rgba(168,85,247,.05); border-color: rgba(168,85,247,.35); box-shadow: 0 0 0 3px rgba(168,85,247,.08); }
+.btn-save { padding: 11px 24px; background: linear-gradient(135deg,#7c3aed,#a855f7); border: none; border-radius: 10px; color: #0b0416; font-weight: 700; font-size: 12px; font-family: 'Space Mono', monospace; cursor: pointer; transition: .2s; }
+.btn-save:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(168,85,247,.2); }
 .btn-danger { padding: 11px 24px; background: rgba(255,77,109,.1); border: 1px solid rgba(255,77,109,.25); border-radius: 10px; color: var(--danger); font-weight: 700; font-size: 12px; font-family: 'Space Mono', monospace; cursor: pointer; transition: .2s; }
 .btn-danger:hover { background: rgba(255,77,109,.18); }
 .page-title { font-family: 'Space Mono', monospace; font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 18px; display: flex; align-items: center; gap: 9px; }

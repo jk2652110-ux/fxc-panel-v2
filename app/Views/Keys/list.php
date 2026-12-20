@@ -4,11 +4,11 @@
 <style>
 /* ===== DARK & NEON THEME (Dashboard Match) ===== */
 :root {
-    --card: #1e1e2d;
-    --border: #2b2b40;
-    --accent: #00e5a0;
+    --card: #1d1235;
+    --border: #3a2a5e;
+    --accent: #a855f7;
     --text: #ffffff;
-    --muted: #a1a5b7;
+    --muted: #a99cc4;
     
     /* Fixed element spacing for toasts */
     --fixed-header-h: 64px;
@@ -17,7 +17,7 @@
 }
 
 body {
-    background: #151521; /* Solid dark background matching the theme */
+    background: #0f0820; /* Solid dark background matching the theme */
     color: var(--text);
     font-family: 'Poppins', sans-serif;
     min-height: 100dvh;
@@ -64,15 +64,15 @@ body {
     color: var(--muted); padding: 6px 12px; border-radius: 6px;
     transition: 0.2s; display: inline-flex; align-items: center; justify-content: center;
 }
-.btn-icon:hover { color: var(--accent); border-color: var(--accent); background: rgba(0,229,160,0.1); }
+.btn-icon:hover { color: var(--accent); border-color: var(--accent); background: rgba(168,85,247,0.1); }
 
 .btn-custom {
-    background: rgba(0, 229, 160, 0.1); color: var(--accent);
+    background: rgba(168, 85, 247, 0.1); color: var(--accent);
     border: 1px solid var(--accent); padding: 6px 14px; border-radius: 6px;
     font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s;
     font-family: 'Space Mono', monospace;
 }
-.btn-custom:hover { background: var(--accent); color: #000; box-shadow: 0 0 10px rgba(0,229,160,.3); }
+.btn-custom:hover { background: var(--accent); color: #000; box-shadow: 0 0 10px rgba(168,85,247,.3); }
 
 /* Dropdown */
 .dropdown-menu {
@@ -100,7 +100,7 @@ body {
 }
 .searchbox:focus-within {
     border-color: var(--accent);
-    box-shadow: 0 0 10px rgba(0,229,160,.1);
+    box-shadow: 0 0 10px rgba(168,85,247,.1);
 }
 .searchbox i { color: var(--muted); }
 .searchbox input { 
@@ -119,7 +119,7 @@ table.dataTable thead th {
     vertical-align: middle; background: rgba(255,255,255,0.01);
 }
 table.dataTable tbody td { vertical-align: middle; border-color: var(--border) !important; font-size: 13px; }
-table.dataTable tbody tr:hover { background: rgba(0, 229, 160, 0.03) !important; }
+table.dataTable tbody tr:hover { background: rgba(168, 85, 247, 0.03) !important; }
 .table-bordered > :not(caption) > * { border-width: 0px 0; }
 .table-bordered > :not(caption) > * > * { border-color: var(--border) !important; }
 
@@ -129,7 +129,7 @@ table.dataTable tbody tr:hover { background: rgba(0, 229, 160, 0.03) !important;
 .dataTables_wrapper .dataTables_paginate .paginate_button:hover { background: rgba(255,255,255,0.05) !important; border-color: var(--border) !important; color: #fff !important; }
 .dataTables_wrapper .dataTables_paginate .paginate_button.current, 
 .dataTables_wrapper .dataTables_paginate .paginate_button.current:hover {
-    background: rgba(0,229,160,0.1) !important; color: var(--accent) !important; border-color: var(--accent) !important;
+    background: rgba(168,85,247,0.1) !important; color: var(--accent) !important; border-color: var(--accent) !important;
 }
 
 /* Utilities */
@@ -270,7 +270,7 @@ window.Toast = Swal.mixin({
     showConfirmButton: false,
     timer: 2000,
     timerProgressBar: true,
-    background: '#1e1e2d',
+    background: '#1d1235',
     color: '#fff',
     willOpen: () => {
         const page = document.querySelector('.page-container');
@@ -360,7 +360,7 @@ $(document).ready(function () {
                     const _allowExtend = (USER_LEVEL === 1 || USER_LEVEL === 2);
                     const _btnExtendSafe = _allowExtend ? btnExtend : '';
                     const btnEdit   = `<a href="<?= site_url('keys') ?>/${row.id}" class="btn btn-info btn-sm" style="background:rgba(13,202,240,.15); border-color:rgba(13,202,240,.3); color:#0dcaf0;" title="Edit Key"><i class="bi bi-pencil-square"></i></a>`;
-                    const btnReset  = `<button class="btn btn-primary btn-sm" style="background:rgba(0,148,255,.15); border-color:rgba(0,148,255,.3); color:#0094ff;" onclick="resetUserKey('${row.user_key}')" title="Reset Device Count"><i class="bi bi-bootstrap-reboot"></i></button>`;
+                    const btnReset  = `<button class="btn btn-primary btn-sm" style="background:rgba(224,64,251,.15); border-color:rgba(224,64,251,.3); color:#e040fb;" onclick="resetUserKey('${row.user_key}')" title="Reset Device Count"><i class="bi bi-bootstrap-reboot"></i></button>`;
                     const btnDelete = `<button class="btn btn-danger btn-sm" style="background:rgba(255,107,107,.15); border-color:rgba(255,107,107,.3); color:#ff6b6b;" onclick="deleteUserKey('${row.user_key}')" title="Delete Key"><i class="bi bi-trash-fill"></i></button>`;
                     return `<div class="btn-group">${_btnExtendSafe} ${btnEdit} ${btnReset} ${btnDelete}</div>`;
                 }
@@ -410,9 +410,9 @@ function deleteUserKey(keys) {
         icon: 'warning',
         showCancelButton: true,
         confirmButtonColor: '#ff4d6d',
-        cancelButtonColor: '#2b2b40',
+        cancelButtonColor: '#3a2a5e',
         confirmButtonText: 'CONFIRM',
-        background: '#1e1e2d',
+        background: '#1d1235',
         color: '#fff',
         backdrop: 'rgba(0,0,0,.75)'
     }).then((res) => {
@@ -421,13 +421,13 @@ function deleteUserKey(keys) {
             $.getJSON("<?= site_url('keys/resetAll') ?>", { userkey: keys, reset: 1 }, function(data) {
                 if (data?.registered && data?.reset) {
                     $(`#devMax-${keys}`).html(`0/${data.devices_max}`);
-                    Swal.fire({title: 'Success!', text: 'Key has been deleted.', icon: 'success', background: '#1e1e2d', color: '#fff'});
+                    Swal.fire({title: 'Success!', text: 'Key has been deleted.', icon: 'success', background: '#1d1235', color: '#fff'});
                     table.ajax.reload(null, false);
                 } else {
-                    Swal.fire({title: 'Failed!', text: data.devices_total ? 'Access denied.' : 'Key already deleted.', icon: data.devices_total ? 'error' : 'warning', background: '#1e1e2d', color: '#fff'});
+                    Swal.fire({title: 'Failed!', text: data.devices_total ? 'Access denied.' : 'Key already deleted.', icon: data.devices_total ? 'error' : 'warning', background: '#1d1235', color: '#fff'});
                 }
             }).fail(function() {
-                Swal.fire({title: 'Success', text: 'Key has been deleted.', icon: 'success', background: '#1e1e2d', color: '#fff'})
+                Swal.fire({title: 'Success', text: 'Key has been deleted.', icon: 'success', background: '#1d1235', color: '#fff'})
                     .then(() => { setTimeout(() => { location.reload(); }, 1000); });
             });
         }
@@ -440,9 +440,9 @@ function resetUserKey(keys){
         title: 'CONFIRM RESET',
         text: 'This will reset the device count!',
         icon: 'warning', showCancelButton: true,
-        confirmButtonColor: '#0094ff', cancelButtonColor: '#2b2b40',
+        confirmButtonColor: '#e040fb', cancelButtonColor: '#3a2a5e',
         confirmButtonText: 'CONFIRM',
-        background: '#1e1e2d', color: '#fff',
+        background: '#1d1235', color: '#fff',
         backdrop: 'rgba(0,0,0,.75)'
     }).then((res)=>{
         if(res.isConfirmed){
@@ -450,13 +450,13 @@ function resetUserKey(keys){
             $.getJSON("<?= site_url('keys/reset') ?>", { userkey: keys, reset: 1 }, function(data){
                 if (data?.registered && data?.reset) {
                     $(`#devMax-${keys}`).html(`0/${data.devices_max}`);
-                    Swal.fire({title: 'Success!', text: 'Device count has been reset.', icon: 'success', background: '#1e1e2d', color: '#fff'});
+                    Swal.fire({title: 'Success!', text: 'Device count has been reset.', icon: 'success', background: '#1d1235', color: '#fff'});
                     table.ajax.reload(null, false);
                 } else {
-                    Swal.fire({title: 'Failed!', text: data.devices_total ? 'Access denied.' : 'Device count already reset.', icon: data.devices_total ? 'error' : 'warning', background: '#1e1e2d', color: '#fff'});
+                    Swal.fire({title: 'Failed!', text: data.devices_total ? 'Access denied.' : 'Device count already reset.', icon: data.devices_total ? 'error' : 'warning', background: '#1d1235', color: '#fff'});
                 }
             }).fail(function(){
-                Swal.fire({title: 'Error', text: 'Server not reachable.', icon: 'error', background: '#1e1e2d', color: '#fff'});
+                Swal.fire({title: 'Error', text: 'Server not reachable.', icon: 'error', background: '#1d1235', color: '#fff'});
             });
         }
     });
@@ -468,9 +468,9 @@ function resetAllKeys(){
         title: 'RESET ALL KEYS?',
         text: 'This will reset device count for ALL keys. Continue?',
         icon: 'warning', showCancelButton: true,
-        confirmButtonColor: '#ff4d6d', cancelButtonColor: '#2b2b40',
+        confirmButtonColor: '#ff4d6d', cancelButtonColor: '#3a2a5e',
         confirmButtonText: 'YES, RESET ALL',
-        background: '#1e1e2d', color: '#fff',
+        background: '#1d1235', color: '#fff',
         backdrop: 'rgba(0,0,0,.75)'
     }).then((res)=>{
         if(res.isConfirmed){
@@ -478,13 +478,13 @@ function resetAllKeys(){
             $.getJSON("<?= site_url('keys/resetAll') ?>", { all: 1, reset: 1 }, function(data){
                 const ok = data?.ok || data?.reset || data?.status === 'ok' || data?.success === true;
                 if (ok){
-                    Swal.fire({title: 'Success!', text: (data?.message || `All keys reset${data?.total_reset ? ` (${data.total_reset})` : ''}.`), icon: 'success', background: '#1e1e2d', color: '#fff'});
+                    Swal.fire({title: 'Success!', text: (data?.message || `All keys reset${data?.total_reset ? ` (${data.total_reset})` : ''}.`), icon: 'success', background: '#1d1235', color: '#fff'});
                     table.ajax.reload(null, false);
                 } else {
-                    Swal.fire({title: 'Failed!', text: (data?.message || 'Unable to reset all keys.'), icon: 'error', background: '#1e1e2d', color: '#fff'});
+                    Swal.fire({title: 'Failed!', text: (data?.message || 'Unable to reset all keys.'), icon: 'error', background: '#1d1235', color: '#fff'});
                 }
             }).fail(function(){
-                Swal.fire({title: 'Error', text: 'Server not reachable.', icon: 'error', background: '#1e1e2d', color: '#fff'});
+                Swal.fire({title: 'Error', text: 'Server not reachable.', icon: 'error', background: '#1d1235', color: '#fff'});
             });
         }
     });
@@ -499,9 +499,9 @@ function handleExtendKey(userKey){
         inputPlaceholder: '30D or 12H',
         showCancelButton: true,
         confirmButtonColor: '#32d296',
-        cancelButtonColor: '#2b2b40',
+        cancelButtonColor: '#3a2a5e',
         confirmButtonText: 'Extend',
-        background: '#1e1e2d', color: '#fff',
+        background: '#1d1235', color: '#fff',
         backdrop: 'rgba(0,0,0,.75)',
         preConfirm: (value) => {
             const v = (value || '').trim().toUpperCase();

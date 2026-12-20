@@ -3,15 +3,15 @@
 <style>
 /* ===== DARK & NEON THEME ===== */
 :root {
-    --card: #1e1e2d;
-    --border: #2b2b40;
-    --accent: #00e5a0;
+    --card: #1d1235;
+    --border: #3a2a5e;
+    --accent: #a855f7;
     --text: #ffffff;
-    --muted: #a1a5b7;
+    --muted: #a99cc4;
     --danger: #ff4d6d;
     --warning: #ffc107;
-    --info: #0094ff;
-    --bg: #151521;
+    --info: #e040fb;
+    --bg: #0f0820;
 }
 
 body {
@@ -79,14 +79,14 @@ table.table thead th {
     vertical-align: middle; background: rgba(255,255,255,0.01) !important; border-top: none;
 }
 table.table tbody td { vertical-align: middle; border-color: var(--border) !important; font-size: 13px; }
-table.table tbody tr:hover { background: rgba(0, 229, 160, 0.03) !important; }
+table.table tbody tr:hover { background: rgba(168, 85, 247, 0.03) !important; }
 .table-bordered > :not(caption) > * { border-width: 0px 0; }
 .table-bordered > :not(caption) > * > * { border-color: var(--border) !important; }
 
 /* Badges */
 .badge-neon-info {
-    background: rgba(0, 148, 255, 0.15); color: #0094ff;
-    border: 1px solid rgba(0, 148, 255, 0.3); padding: 4px 10px; border-radius: 6px;
+    background: rgba(224, 64, 251, 0.15); color: #e040fb;
+    border: 1px solid rgba(224, 64, 251, 0.3); padding: 4px 10px; border-radius: 6px;
     font-size: 11px; font-family: 'Space Mono', monospace; text-transform: uppercase;
 }
 .badge-neon-secondary {
@@ -103,14 +103,14 @@ table.table tbody tr:hover { background: rgba(0, 229, 160, 0.03) !important; }
     transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     text-decoration: none; font-family: 'Space Mono', monospace;
 }
-.btn-icon:hover { color: var(--accent); border-color: var(--accent); background: rgba(0,229,160,0.1); }
+.btn-icon:hover { color: var(--accent); border-color: var(--accent); background: rgba(168,85,247,0.1); }
 
 .btn-action-approve {
-    background: rgba(0, 229, 160, 0.1); color: var(--accent); border: 1px solid var(--accent);
+    background: rgba(168, 85, 247, 0.1); color: var(--accent); border: 1px solid var(--accent);
     padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.2s;
     display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font-family: 'Space Mono', monospace;
 }
-.btn-action-approve:hover { background: var(--accent); color: #000; box-shadow: 0 0 10px rgba(0,229,160,.3); }
+.btn-action-approve:hover { background: var(--accent); color: #000; box-shadow: 0 0 10px rgba(168,85,247,.3); }
 
 .btn-action-decline {
     background: rgba(255, 193, 7, 0.1); color: var(--warning); border: 1px solid var(--warning);
@@ -296,7 +296,7 @@ $(document).ready(function() {
             text: '<?= session()->getFlashdata('success') ?>',
             timer: 3000,
             showConfirmButton: false,
-            background: '#1e1e2d',
+            background: '#1d1235',
             color: '#ffffff',
             backdrop: 'rgba(0,0,0,0.7)'
         });
@@ -310,7 +310,7 @@ $(document).ready(function() {
             timer: 4000,
             showConfirmButton: true,
             confirmButtonColor: '#ff4d6d',
-            background: '#1e1e2d',
+            background: '#1d1235',
             color: '#ffffff',
             backdrop: 'rgba(0,0,0,0.7)'
         });
@@ -324,7 +324,7 @@ $(document).ready(function() {
             timer: 4000,
             showConfirmButton: true,
             confirmButtonColor: '#ffc107',
-            background: '#1e1e2d',
+            background: '#1d1235',
             color: '#ffffff',
             backdrop: 'rgba(0,0,0,0.7)'
         });
@@ -341,11 +341,11 @@ $(document).ready(function() {
             html: `Are you sure you want to approve <strong style="color:var(--accent);">${username}</strong>?<br><small class="text-muted" style="font-family:'Space Mono', monospace;">This action cannot be undone.</small>`,
             icon: 'question',
             showCancelButton: true,
-            confirmButtonColor: '#00e5a0',
-            cancelButtonColor: '#2b2b40',
+            confirmButtonColor: '#a855f7',
+            cancelButtonColor: '#3a2a5e',
             confirmButtonText: 'YES, APPROVE!',
             cancelButtonText: 'CANCEL',
-            background: '#1e1e2d',
+            background: '#1d1235',
             color: '#ffffff',
             backdrop: 'rgba(0,0,0,0.7)'
         }).then((result) => {
@@ -367,10 +367,10 @@ $(document).ready(function() {
             icon: 'warning',
             showCancelButton: true,
             confirmButtonColor: '#ffc107',
-            cancelButtonColor: '#2b2b40',
+            cancelButtonColor: '#3a2a5e',
             confirmButtonText: 'YES, DECLINE!',
             cancelButtonText: 'CANCEL',
-            background: '#1e1e2d',
+            background: '#1d1235',
             color: '#ffffff',
             backdrop: 'rgba(0,0,0,0.7)'
         }).then((result) => {

@@ -2,8 +2,9 @@
 @import url('https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/11.1.0/sweetalert2.min.css');
 @import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css");
 
+/* Fallback theme — the per-page inline styles are the source of truth. */
 body {
-    background-color: whitesmoke;
+    background-color: #0a0614;
     font-family: 'Poppins', sans-serif !important;
 }
 
@@ -12,13 +13,14 @@ body {
 }
 
 .btn-default {
-    background-color: #1b6ec2;
+    background: linear-gradient(90deg, #7c3aed 0%, #a855f7 55%, #e040fb 100%);
     color: white;
+    border: none;
 }
 
 .btn-default:hover {
-    background-color: dodgerblue;
-    color: whitesmoke;
+    background: linear-gradient(90deg, #8b5cf6 0%, #b46bff 55%, #ff5ff2 100%);
+    color: white;
 }
 
 .key-sensi {

@@ -14,15 +14,15 @@ function color($value) {
 <style>
 /* ===== DARK & NEON THEME ===== */
 :root {
-    --card: #1e1e2d;
-    --border: #2b2b40;
-    --accent: #00e5a0;
+    --card: #1d1235;
+    --border: #3a2a5e;
+    --accent: #a855f7;
     --text: #ffffff;
-    --muted: #a1a5b7;
+    --muted: #a99cc4;
     --danger: #ff4d6d;
     --warning: #ffc107;
-    --info: #0094ff;
-    --bg: #151521;
+    --info: #e040fb;
+    --bg: #0f0820;
 }
 
 body {
@@ -92,19 +92,19 @@ body {
     transition: all 0.2s; box-sizing: border-box; font-family: 'Space Mono', monospace;
 }
 .form-control-custom:focus {
-    outline: none; border-color: var(--accent); background: rgba(0, 229, 160, 0.03);
-    box-shadow: 0 0 10px rgba(0,229,160,.1);
+    outline: none; border-color: var(--accent); background: rgba(168, 85, 247, 0.03);
+    box-shadow: 0 0 10px rgba(168,85,247,.1);
 }
 .form-control-custom::placeholder { color: rgba(255,255,255,0.2); font-family: 'Poppins', sans-serif; }
 
 .btn-custom {
-    background: rgba(0, 229, 160, 0.1); color: var(--accent);
+    background: rgba(168, 85, 247, 0.1); color: var(--accent);
     border: 1px solid var(--accent); padding: 12px 24px; border-radius: 8px;
     font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s;
     width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;
     font-family: 'Space Mono', monospace; text-transform: uppercase; letter-spacing: 1px;
 }
-.btn-custom:hover { background: var(--accent); color: #000; box-shadow: 0 0 15px rgba(0,229,160,.3); }
+.btn-custom:hover { background: var(--accent); color: #000; box-shadow: 0 0 15px rgba(168,85,247,.3); }
 
 /* Table Overrides */
 .table-responsive { width: 100%; }
@@ -116,7 +116,7 @@ table.table thead th {
     vertical-align: middle; background: rgba(255,255,255,0.01) !important; border-top: none;
 }
 table.table tbody td { vertical-align: middle; border-color: var(--border) !important; font-size: 13px; }
-table.table tbody tr:hover { background: rgba(0, 229, 160, 0.03) !important; }
+table.table tbody tr:hover { background: rgba(168, 85, 247, 0.03) !important; }
 .table-bordered > :not(caption) > * { border-width: 0px 0; }
 .table-bordered > :not(caption) > * > * { border-color: var(--border) !important; }
 
@@ -132,7 +132,7 @@ table.table tbody tr:hover { background: rgba(0, 229, 160, 0.03) !important; }
 .dataTables_wrapper .dataTables_paginate .paginate_button:hover { background: rgba(255,255,255,0.05) !important; border-color: var(--border) !important; color: #fff !important; }
 .dataTables_wrapper .dataTables_paginate .paginate_button.current, 
 .dataTables_wrapper .dataTables_paginate .paginate_button.current:hover {
-    background: rgba(0,229,160,0.1) !important; color: var(--accent) !important; border-color: var(--accent) !important;
+    background: rgba(168,85,247,0.1) !important; color: var(--accent) !important; border-color: var(--accent) !important;
 }
 
 /* Neon Badges */
@@ -140,8 +140,8 @@ table.table tbody tr:hover { background: rgba(0, 229, 160, 0.03) !important; }
     padding: 4px 10px; border-radius: 6px; font-size: 11px;
     font-family: 'Space Mono', monospace; text-transform: uppercase; border: 1px solid transparent;
 }
-.badge-owner { background: rgba(0, 229, 160, 0.15); color: #00e5a0; border-color: rgba(0,229,160,0.3); }
-.badge-admin { background: rgba(0, 148, 255, 0.15); color: #0094ff; border-color: rgba(0,148,255,0.3); }
+.badge-owner { background: rgba(168, 85, 247, 0.15); color: #a855f7; border-color: rgba(168,85,247,0.3); }
+.badge-admin { background: rgba(224, 64, 251, 0.15); color: #e040fb; border-color: rgba(224,64,251,0.3); }
 .badge-reseller { background: rgba(255, 255, 255, 0.05); color: var(--muted); border-color: var(--border); }
 
 .badge-active { background: rgba(50, 210, 150, 0.15); color: #32d296; border-color: rgba(50,210,150,0.3); }
@@ -150,11 +150,11 @@ table.table tbody tr:hover { background: rgba(0, 229, 160, 0.03) !important; }
 
 /* Table Action Buttons */
 .btn-action-edit {
-    background: rgba(0, 148, 255, 0.1); color: #0094ff; border: 1px solid #0094ff;
+    background: rgba(224, 64, 251, 0.1); color: #e040fb; border: 1px solid #e040fb;
     padding: 6px 12px; border-radius: 6px; font-size: 11px; font-weight: 600; text-decoration: none;
     display: inline-flex; align-items: center; gap: 6px; font-family: 'Space Mono', monospace; transition: 0.2s;
 }
-.btn-action-edit:hover { background: #0094ff; color: #fff; box-shadow: 0 0 10px rgba(0,148,255,0.3); }
+.btn-action-edit:hover { background: #e040fb; color: #fff; box-shadow: 0 0 10px rgba(224,64,251,0.3); }
 
 .btn-action-delete {
     background: rgba(255, 77, 109, 0.1); color: #ff4d6d; border: 1px solid #ff4d6d;
@@ -266,7 +266,7 @@ table.table tbody tr:hover { background: rgba(0, 229, 160, 0.03) !important; }
                                     </td>
                                     <td style="font-family:'Space Mono', monospace;">
                                         <?php if($u->level == 1) : ?>
-                                            <span style="color:#0094ff; font-size:16px;">&infin;</span>
+                                            <span style="color:#e040fb; font-size:16px;">&infin;</span>
                                         <?php else : ?>
                                             <span style="color:#32d296;"><?= $u->saldo ?></span>
                                         <?php endif; ?>
@@ -365,7 +365,7 @@ $(document).ready(function() {
             text: '<?= session()->getFlashdata('success') ?>',
             timer: 3000,
             showConfirmButton: false,
-            background: '#1e1e2d',
+            background: '#1d1235',
             color: '#ffffff',
             backdrop: 'rgba(0,0,0,0.7)'
         });
@@ -379,7 +379,7 @@ $(document).ready(function() {
             timer: 4000,
             showConfirmButton: true,
             confirmButtonColor: '#ff4d6d',
-            background: '#1e1e2d',
+            background: '#1d1235',
             color: '#ffffff',
             backdrop: 'rgba(0,0,0,0.7)'
         });
@@ -397,10 +397,10 @@ $(document).ready(function() {
             icon: 'warning',
             showCancelButton: true,
             confirmButtonColor: '#ff4d6d',
-            cancelButtonColor: '#2b2b40',
+            cancelButtonColor: '#3a2a5e',
             confirmButtonText: 'YES, DELETE!',
             cancelButtonText: 'CANCEL',
-            background: '#1e1e2d',
+            background: '#1d1235',
             color: '#ffffff',
             backdrop: 'rgba(0,0,0,0.7)'
         }).then((result) => {

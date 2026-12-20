@@ -4,13 +4,13 @@
 <style>
 /* ===== DARK & NEON THEME ===== */
 :root {
-    --card: #1e1e2d;
-    --border: #2b2b40;
-    --accent: #00e5a0;
+    --card: #1d1235;
+    --border: #3a2a5e;
+    --accent: #a855f7;
     --text: #ffffff;
-    --muted: #a1a5b7;
+    --muted: #a99cc4;
     --danger: #ff4d6d;
-    --bg: #151521;
+    --bg: #0f0820;
 }
 
 body {
@@ -69,21 +69,21 @@ body {
     transition: all 0.2s; box-sizing: border-box; font-family: 'Space Mono', monospace;
 }
 .form-control-custom:focus {
-    outline: none; border-color: var(--accent); background: rgba(0, 229, 160, 0.03);
-    box-shadow: 0 0 10px rgba(0,229,160,.1);
+    outline: none; border-color: var(--accent); background: rgba(168, 85, 247, 0.03);
+    box-shadow: 0 0 10px rgba(168,85,247,.1);
 }
 .form-control-custom::placeholder { color: rgba(255,255,255,0.2); font-family: 'Poppins', sans-serif; }
 select.form-control-custom option { background: var(--card); color: #fff; }
 
 /* Control Buttons Elements */
 .btn-custom {
-    background: rgba(0, 229, 160, 0.1); color: var(--accent);
+    background: rgba(168, 85, 247, 0.1); color: var(--accent);
     border: 1px solid var(--accent); padding: 12px 24px; border-radius: 8px;
     font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s;
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     font-family: 'Space Mono', monospace; text-transform: uppercase; letter-spacing: 1px;
 }
-.btn-custom:hover:not(:disabled) { background: var(--accent); color: #000; box-shadow: 0 0 15px rgba(0,229,160,.3); }
+.btn-custom:hover:not(:disabled) { background: var(--accent); color: #000; box-shadow: 0 0 15px rgba(168,85,247,.3); }
 .btn-custom:disabled { opacity: 0.6; cursor: not-allowed; border-color: var(--border); color: var(--muted); background: transparent; }
 
 /* Custom Alerts */

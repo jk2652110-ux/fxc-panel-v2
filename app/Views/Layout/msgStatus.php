@@ -29,13 +29,13 @@
 }
 
 .cyber-alert-success {
-    background: rgba(0, 229, 160, 0.1);
-    border-left: 4px solid #00e5a0;
-    border-top: 1px solid rgba(0, 229, 160, 0.2);
-    border-right: 1px solid rgba(0, 229, 160, 0.2);
-    border-bottom: 1px solid rgba(0, 229, 160, 0.2);
-    color: #00e5a0;
-    box-shadow: 0 4px 15px rgba(0, 229, 160, 0.05);
+    background: rgba(168, 85, 247, 0.1);
+    border-left: 4px solid #a855f7;
+    border-top: 1px solid rgba(168, 85, 247, 0.2);
+    border-right: 1px solid rgba(168, 85, 247, 0.2);
+    border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+    color: #a855f7;
+    box-shadow: 0 4px 15px rgba(168, 85, 247, 0.05);
 }
 
 .cyber-alert-danger {
@@ -59,13 +59,13 @@
 }
 
 .cyber-alert-info {
-    background: rgba(0, 148, 255, 0.1);
-    border-left: 4px solid #0094ff;
-    border-top: 1px solid rgba(0, 148, 255, 0.2);
-    border-right: 1px solid rgba(0, 148, 255, 0.2);
-    border-bottom: 1px solid rgba(0, 148, 255, 0.2);
-    color: #0094ff;
-    box-shadow: 0 4px 15px rgba(0, 148, 255, 0.05);
+    background: rgba(224, 64, 251, 0.1);
+    border-left: 4px solid #e040fb;
+    border-top: 1px solid rgba(224, 64, 251, 0.2);
+    border-right: 1px solid rgba(224, 64, 251, 0.2);
+    border-bottom: 1px solid rgba(224, 64, 251, 0.2);
+    color: #e040fb;
+    box-shadow: 0 4px 15px rgba(224, 64, 251, 0.05);
 }
 
 .cyber-system-alert i {

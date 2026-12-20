@@ -4,8 +4,8 @@
 <style>
 /* ===== DASHBOARD MATCHING STYLES ===== */
 .panel-card {
-    background: var(--card, #1e1e2d);
-    border: 1px solid var(--border, #2b2b40);
+    background: var(--card, #1d1235);
+    border: 1px solid var(--border, #3a2a5e);
     border-radius: var(--radius, 12px);
     overflow: hidden;
     margin: 16px auto;
@@ -14,13 +14,13 @@
 }
 .panel-head {
     padding: 16px 20px;
-    border-bottom: 1px solid var(--border, #2b2b40);
+    border-bottom: 1px solid var(--border, #3a2a5e);
     display: flex; align-items: center; gap: 8px;
     font-size: 14px; font-family: 'Space Mono', monospace;
-    color: var(--muted, #a1a5b7); letter-spacing: .5px;
+    color: var(--muted, #a99cc4); letter-spacing: .5px;
     background: rgba(255,255,255,0.01);
 }
-.panel-head i { color: var(--accent, #00e5a0); font-size: 16px; }
+.panel-head i { color: var(--accent, #a855f7); font-size: 16px; }
 .panel-body { padding: 24px; }
 
 /* Custom Form Elements */
@@ -28,14 +28,14 @@
 .form-label { 
     display: block; 
     font-size: 12px; 
-    color: var(--muted, #a1a5b7); 
+    color: var(--muted, #a99cc4); 
     margin-bottom: 8px; 
     font-family: 'Space Mono', monospace; 
 }
 .form-control-custom {
     width: 100%;
     background: rgba(255,255,255,.02);
-    border: 1px solid var(--border, #2b2b40);
+    border: 1px solid var(--border, #3a2a5e);
     color: var(--text, #ffffff);
     border-radius: 8px;
     padding: 12px 14px;
@@ -45,27 +45,27 @@
 }
 .form-control-custom:focus {
     outline: none;
-    border-color: var(--accent, #00e5a0);
-    background: rgba(0, 229, 160, 0.03);
-    box-shadow: 0 0 10px rgba(0,229,160,.1);
+    border-color: var(--accent, #a855f7);
+    background: rgba(168, 85, 247, 0.03);
+    box-shadow: 0 0 10px rgba(168,85,247,.1);
 }
 .form-control-custom:read-only {
     background: rgba(255,255,255,.05);
-    color: var(--muted, #a1a5b7);
+    color: var(--muted, #a99cc4);
     cursor: not-allowed;
 }
 .form-text-custom { 
     font-size: 11px; 
-    color: var(--muted, #a1a5b7); 
+    color: var(--muted, #a99cc4); 
     margin-top: 6px; 
     display: block;
 }
 
 /* Custom Button */
 .btn-custom {
-    background: rgba(0, 229, 160, 0.1);
-    color: var(--accent, #00e5a0);
-    border: 1px solid var(--accent, #00e5a0);
+    background: rgba(168, 85, 247, 0.1);
+    color: var(--accent, #a855f7);
+    border: 1px solid var(--accent, #a855f7);
     padding: 10px 24px;
     border-radius: 8px;
     font-size: 13px;
@@ -79,16 +79,16 @@
     font-family: 'Space Mono', monospace;
 }
 .btn-custom:hover {
-    background: var(--accent, #00e5a0);
+    background: var(--accent, #a855f7);
     color: #000;
-    box-shadow: 0 0 15px rgba(0,229,160,.3);
+    box-shadow: 0 0 15px rgba(168,85,247,.3);
 }
 .btn-custom:disabled {
     opacity: 0.6;
     cursor: not-allowed;
     background: transparent;
-    color: var(--muted, #a1a5b7);
-    border-color: var(--border, #2b2b40);
+    color: var(--muted, #a99cc4);
+    border-color: var(--border, #3a2a5e);
     box-shadow: none;
 }
 
@@ -101,9 +101,9 @@
     border: 1px solid transparent;
 }
 .alert-success-custom {
-    background: rgba(0, 229, 160, 0.1);
-    border-color: rgba(0, 229, 160, 0.3);
-    color: var(--accent, #00e5a0);
+    background: rgba(168, 85, 247, 0.1);
+    border-color: rgba(168, 85, 247, 0.3);
+    color: var(--accent, #a855f7);
 }
 .alert-danger-custom {
     background: rgba(255, 77, 109, 0.1);

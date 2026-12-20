@@ -16,17 +16,17 @@
     <style>
     /* ====== PREMIUM CYBERPUNK GLOBAL RESET & BASE ====== */
     :root {
-        --bg:           #0d1117; /* Deeper space dark */
-        --surface:      #131824;
-        --card:         #1a2130;
-        --border:       #2a3441;
-        --accent:       #00e5a0;
-        --accent-glow:  rgba(0, 229, 160, 0.4);
-        --accent2:      #0094ff;
+        --bg:           #0a0614; /* Deeper space dark */
+        --surface:      #150c28;
+        --card:         #1d1235;
+        --border:       #3a2a5e;
+        --accent:       #a855f7;
+        --accent-glow:  rgba(168, 85, 247, 0.4);
+        --accent2:      #e040fb;
         --danger:       #ff4d6d;
         --warn:         #ffc107;
         --text:         #e2e8f0;
-        --muted:        #8b949e;
+        --muted:        #a99cc4;
         --nav-h:        64px;
         --radius:       12px;
     }
@@ -38,7 +38,7 @@
     /* Custom Selection Highlight */
     ::selection {
         background: var(--accent);
-        color: #000;
+        color: #fff;
         text-shadow: none;
     }
 
@@ -46,13 +46,14 @@
         background-color: var(--bg);
         /* Ambient glowing orbs in the background */
         background-image: 
-            radial-gradient(circle at 15% 0%, rgba(0, 229, 160, 0.05), transparent 30%),
-            radial-gradient(circle at 85% 20%, rgba(0, 148, 255, 0.05), transparent 30%);
+            radial-gradient(circle at 15% 0%, rgba(168, 85, 247, 0.10), transparent 32%),
+            radial-gradient(circle at 85% 20%, rgba(224, 64, 251, 0.09), transparent 32%),
+            radial-gradient(circle at 50% 100%, rgba(124, 58, 237, 0.08), transparent 45%);
         color: var(--text);
         font-family: 'DM Sans', sans-serif;
         font-size: 14px;
         min-height: 100dvh;
-        padding-bottom: 60px;
+        padding-bottom: 96px;
         overflow-x: hidden;
     }
 
@@ -64,8 +65,8 @@
             0deg, 
             transparent, 
             transparent 2px, 
-            rgba(0,229,160,.015) 2px, 
-            rgba(0,229,160,.015) 4px
+            rgba(168,85,247,.015) 2px, 
+            rgba(168,85,247,.015) 4px
         );
         pointer-events: none;
         z-index: 9999;
@@ -78,7 +79,7 @@
         border-left: 1px solid var(--border); 
     }
     ::-webkit-scrollbar-thumb { 
-        background: #3c4a5c; 
+        background: #5b3f8f; 
         border-radius: 99px; 
         transition: 0.3s;
     }
@@ -96,16 +97,16 @@
     .table-striped tbody tr:nth-of-type(odd) { background: rgba(255,255,255,.015) !important; }
     .table-hover tbody tr { transition: background 0.2s, transform 0.2s; }
     .table-hover tbody tr:hover { 
-        background: rgba(0,229,160,.04) !important; 
+        background: rgba(168,85,247,.04) !important; 
     }
 
     /* ====== TERMINAL STATUS FOOTER ====== */
     footer {
         position: fixed; bottom: 0; left: 0; width: 100%;
-        background: rgba(13, 17, 23, 0.9);
+        background: rgba(10, 6, 20, 0.92);
         backdrop-filter: blur(10px);
         -webkit-backdrop-filter: blur(10px);
-        border-top: 1px solid var(--border);
+        border-top: 1px solid rgba(168, 85, 247, 0.35);
         padding: 10px 0;
         z-index: 1000;
         box-shadow: 0 -4px 20px rgba(0,0,0,0.4);

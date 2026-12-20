@@ -2,29 +2,31 @@
 :root {
     --nav-h: 64px;
     --bottom-nav-h: 70px;
-    --accent: #00e5a0;
-    --accent-glow: rgba(0, 229, 160, 0.4);
-    --cyber-purple: #0094ff;
+    --accent: #a855f7;
+    --accent-glow: rgba(168, 85, 247, 0.4);
+    --cyber-purple: #e040fb;
     --danger: #ff4d6d;
-    --panel-bg: #111520; /* Deeper dark for premium feel */
-    --bg: #151521;
+    --panel-bg: #150c28; /* Deeper dark for premium feel */
+    --bg: #0f0820;
     --text: #ffffff;
-    --muted: #8b92a5;
-    --border: #2b2b40;
+    --muted: #a99cc4;
+    --border: #3a2a5e;
 }
 
 /* ===== PREMIUM NAVBAR ===== */
 .top-nav {
     position: fixed; top: 0; left: 0; right: 0; height: var(--nav-h);
-    background: rgba(17, 21, 32, 0.85);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    background: rgba(15, 8, 32, 0.88);
+    border-bottom: 1px solid rgba(168, 85, 247, 0.35);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     z-index: 3000;
     display: flex; align-items: center;
+    gap: 14px;
     padding: 0 24px;
     justify-content: space-between;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), inset 0 -1px 0 rgba(0, 229, 160, 0.2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), inset 0 -1px 0 rgba(168, 85, 247, 0.45),
+                0 0 22px rgba(168, 85, 247, 0.18);
 }
 
 /* Animated Brand */
@@ -45,8 +47,8 @@
     animation: corePulse 3s infinite ease-in-out;
 }
 @keyframes corePulse {
-    0%, 100% { filter: drop-shadow(0 0 5px rgba(0, 229, 160, 0.5)); transform: scale(1); }
-    50% { filter: drop-shadow(0 0 15px rgba(0, 229, 160, 0.9)); transform: scale(1.05); }
+    0%, 100% { filter: drop-shadow(0 0 5px rgba(168, 85, 247, 0.5)); transform: scale(1); }
+    50% { filter: drop-shadow(0 0 15px rgba(168, 85, 247, 0.9)); transform: scale(1.05); }
 }
 .nav-brand span b { color: var(--accent); }
 
@@ -61,9 +63,9 @@
     cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .ham-btn:hover { 
-    background: rgba(0, 229, 160, 0.05); 
+    background: rgba(168, 85, 247, 0.05); 
     border-color: var(--accent);
-    box-shadow: inset 0 0 15px rgba(0, 229, 160, 0.2), 0 0 15px rgba(0, 229, 160, 0.3);
+    box-shadow: inset 0 0 15px rgba(168, 85, 247, 0.2), 0 0 15px rgba(168, 85, 247, 0.3);
 }
 .ham-btn .bar { 
     width: 20px; height: 2px; 
@@ -75,8 +77,8 @@
 .ham-btn:hover .bar { background: var(--accent); box-shadow: 0 0 5px var(--accent); }
 .ham-btn.active { 
     border-color: var(--accent); 
-    background: rgba(0, 229, 160, 0.1); 
-    box-shadow: 0 0 20px rgba(0, 229, 160, 0.2);
+    background: rgba(168, 85, 247, 0.1); 
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.2);
 }
 .ham-btn.active .bar { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
 .ham-btn.active .bar:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
@@ -110,7 +112,7 @@
     transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     z-index: 2500;
     display: flex; flex-direction: column;
-    box-shadow: -10px 0 40px rgba(0,0,0,0.6), inset 1px 0 0 rgba(0, 229, 160, 0.1);
+    box-shadow: -10px 0 40px rgba(0,0,0,0.6), inset 1px 0 0 rgba(168, 85, 247, 0.1);
 }
 .slide-menu.open { width: 300px; }
 
@@ -118,7 +120,7 @@
 .menu-head {
     padding: 28px 24px 24px;
     border-bottom: 1px solid rgba(255,255,255,0.05);
-    background: linear-gradient(180deg, rgba(0, 229, 160, 0.05) 0%, transparent 100%);
+    background: linear-gradient(180deg, rgba(168, 85, 247, 0.05) 0%, transparent 100%);
     position: relative;
 }
 .menu-head::after {
@@ -139,11 +141,11 @@
 .menu-head .badge-role {
     display: inline-flex; align-items: center; margin-top: 10px;
     padding: 4px 12px; border-radius: 4px;
-    background: linear-gradient(90deg, rgba(0, 148, 255, 0.15), transparent);
+    background: linear-gradient(90deg, rgba(224, 64, 251, 0.15), transparent);
     border-left: 2px solid var(--cyber-purple);
-    font-size: 11px; color: #7accff;
+    font-size: 11px; color: #e9b3ff;
     font-family: 'Space Mono', monospace; letter-spacing: 1px; text-transform: uppercase;
-    box-shadow: 0 0 10px rgba(0, 148, 255, 0.1);
+    box-shadow: 0 0 10px rgba(224, 64, 251, 0.1);
 }
 
 /* Links Area */
@@ -179,7 +181,7 @@
 
 .menu-links a::before {
     content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 0;
-    background: linear-gradient(90deg, rgba(0,229,160,0.1), transparent);
+    background: linear-gradient(90deg, rgba(168,85,247,0.1), transparent);
     z-index: -1; transition: width 0.3s ease;
 }
 .menu-links a:hover::before { width: 100%; }
@@ -218,7 +220,7 @@
     bottom: 0; left: 0; right: 0;
     height: var(--bottom-nav-h);
     background: linear-gradient(180deg, rgba(17, 21, 32, 0.85) 0%, rgba(11, 15, 22, 1) 100%);
-    border-top: 1px solid rgba(0, 229, 160, 0.15);
+    border-top: 1px solid rgba(168, 85, 247, 0.15);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     z-index: 3100; /* Stays above footer */
@@ -271,6 +273,67 @@
     color: var(--accent);
     filter: drop-shadow(0 0 10px var(--accent-glow));
 }
+
+/* ===== EXPIRY BADGE (top bar) ===== */
+.nav-exp {
+    display: flex; align-items: center; gap: 10px;
+    padding: 7px 15px; border-radius: 11px;
+    background: rgba(10, 6, 20, 0.72);
+    border: 1px solid rgba(168, 85, 247, 0.42);
+    box-shadow: 0 0 18px rgba(168, 85, 247, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    flex-shrink: 0;
+}
+.nav-exp > i {
+    font-size: 20px; color: var(--accent);
+    filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.85));
+    animation: expPulse 2.6s infinite ease-in-out;
+}
+@keyframes expPulse {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 6px rgba(168,85,247,.6)); }
+    50% { transform: scale(1.08); filter: drop-shadow(0 0 14px rgba(224,64,251,.95)); }
+}
+.nav-exp .k {
+    font-size: 9px; letter-spacing: 1.7px; color: var(--muted);
+    text-transform: uppercase; font-family: 'Space Mono', monospace;
+}
+.nav-exp .v {
+    font-family: 'Space Mono', monospace; font-size: 14px; font-weight: 700;
+    color: #32d296; line-height: 1.2; text-shadow: 0 0 12px rgba(50, 210, 150, 0.5);
+}
+
+/* ===== TOP BAR LINKS (Home / Keys / Referral / Settings) ===== */
+.nav-links { display: flex; align-items: center; gap: 6px; }
+.nav-links a {
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    padding: 7px 13px; border-radius: 10px; text-decoration: none;
+    color: #c4b5fd; font-family: 'Space Mono', monospace; font-size: 9.5px;
+    letter-spacing: 1px; text-transform: uppercase;
+    background: rgba(168, 85, 247, 0.10);
+    border: 1px solid rgba(168, 85, 247, 0.30);
+    transition: 0.25s;
+}
+.nav-links a i { font-size: 15px; }
+.nav-links a:hover, .nav-links a.on {
+    background: linear-gradient(90deg, #7c3aed, #e040fb);
+    color: #fff; border-color: transparent;
+    box-shadow: 0 6px 18px rgba(168, 85, 247, 0.45);
+    transform: translateY(-2px);
+}
+@media (max-width: 1180px) { .nav-links { display: none; } }
+@media (max-width: 620px) {
+    .nav-exp .k { display: none; }
+    .nav-exp { padding: 6px 10px; }
+    .nav-exp .v { font-size: 12px; }
+}
+.brand-sub {
+    display: block; font-size: 8.5px; letter-spacing: 2.4px;
+    color: var(--muted); text-transform: uppercase; font-family: 'Space Mono', monospace;
+    margin-top: 1px;
+}
+@media (max-width: 620px) { .brand-sub { display: none; } }
+
+/* Logged-in pages show the bottom dock instead of the fixed footer (mockup look) */
+body:has(.bottom-nav) footer { display: none; }
 </style>
 
 <nav class="top-nav">
@@ -278,8 +341,30 @@
         <svg class="brand-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="M12 1L3 5V11C3 16.55 7.04 21.74 12 23C16.96 21.74 21 16.55 21 11V5L12 1ZM12 6C13.66 6 15 7.34 15 9C15 10.66 13.66 12 12 12C10.34 12 9 10.66 9 9C9 7.34 10.34 6 12 6ZM12 20C9.33 20 6.41 18.36 6.05 15C6.17 13 10 11.9 12 11.9C14 11.9 17.83 13 17.95 15C17.59 18.36 14.67 20 12 20Z"/>
         </svg>
-        <span><b><?= BASE_NAME ?></b></span>
+        <span>
+            <b><?= BASE_NAME ?></b>
+            <span class="brand-sub">Secure Panel Access</span>
+        </span>
     </a>
+
+    <?php if (isset($user) && !empty($user->expiration_date)): ?>
+    <div class="nav-exp" title="Account expiry">
+        <i class="bi bi-shield-fill-check"></i>
+        <div>
+            <div class="k">Account Expires On :</div>
+            <div class="v"><?= date('Y-m-d H:i:s', strtotime($user->expiration_date)) ?></div>
+        </div>
+    </div>
+    <?php endif; ?>
+
+    <div class="nav-links">
+        <a href="<?= site_url() ?>"><i class="bi bi-house-door-fill"></i> Home</a>
+        <a href="<?= site_url('keys') ?>"><i class="bi bi-key-fill"></i> Keys</a>
+        <?php if (isset($user) && in_array((int)$user->level, [1, 2], true)): ?>
+            <a href="<?= site_url('admin/create-referral') ?>"><i class="bi bi-diagram-3-fill"></i> Referral</a>
+        <?php endif; ?>
+        <a href="<?= site_url('settings') ?>"><i class="bi bi-gear-fill"></i> Settings</a>
+    </div>
 
     <button class="ham-btn <?= isset($user) ? '' : 'disabled' ?>"
         onclick="<?= isset($user) ? 'toggleMenu(this)' : '' ?>"

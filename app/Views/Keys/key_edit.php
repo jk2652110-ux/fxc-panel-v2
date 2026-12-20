@@ -4,8 +4,8 @@
 <style>
 /* ===== DARK & NEON THEME (Dashboard Match) ===== */
 .panel-card {
-    background: var(--card, #1e1e2d);
-    border: 1px solid var(--border, #2b2b40);
+    background: var(--card, #1d1235);
+    border: 1px solid var(--border, #3a2a5e);
     border-radius: var(--radius, 12px);
     overflow: hidden;
     margin: 16px auto;
@@ -15,58 +15,58 @@
 
 .panel-head {
     padding: 16px 20px;
-    border-bottom: 1px solid var(--border, #2b2b40);
+    border-bottom: 1px solid var(--border, #3a2a5e);
     display: flex; align-items: center; justify-content: space-between;
     font-size: 14px; font-family: 'Space Mono', monospace;
-    color: var(--muted, #a1a5b7); letter-spacing: .5px;
+    color: var(--muted, #a99cc4); letter-spacing: .5px;
     background: rgba(255,255,255,0.01);
 }
 .panel-head .title { display: flex; align-items: center; gap: 8px; color: var(--text, #ffffff); font-weight: 600; }
-.panel-head i.title-icon { color: var(--accent, #00e5a0); font-size: 16px; }
+.panel-head i.title-icon { color: var(--accent, #a855f7); font-size: 16px; }
 
 .panel-body { padding: 24px; }
 
 /* Buttons */
 .btn-icon {
-    background: rgba(255,255,255,0.05); border: 1px solid var(--border, #2b2b40);
-    color: var(--muted, #a1a5b7); padding: 6px 12px; border-radius: 6px;
+    background: rgba(255,255,255,0.05); border: 1px solid var(--border, #3a2a5e);
+    color: var(--muted, #a99cc4); padding: 6px 12px; border-radius: 6px;
     transition: 0.2s; display: inline-flex; align-items: center; justify-content: center;
 }
-.btn-icon:hover { color: var(--accent, #00e5a0); border-color: var(--accent, #00e5a0); background: rgba(0,229,160,0.1); }
+.btn-icon:hover { color: var(--accent, #a855f7); border-color: var(--accent, #a855f7); background: rgba(168,85,247,0.1); }
 
 .btn-custom {
-    background: rgba(0, 229, 160, 0.1); color: var(--accent, #00e5a0);
-    border: 1px solid var(--accent, #00e5a0); padding: 12px 24px; border-radius: 8px;
+    background: rgba(168, 85, 247, 0.1); color: var(--accent, #a855f7);
+    border: 1px solid var(--accent, #a855f7); padding: 12px 24px; border-radius: 8px;
     font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s;
     display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
     font-family: 'Space Mono', monospace; text-transform: uppercase; letter-spacing: 1px;
 }
-.btn-custom:hover:not(:disabled) { background: var(--accent, #00e5a0); color: #000; box-shadow: 0 0 15px rgba(0,229,160,.3); }
-.btn-custom:disabled { opacity: 0.5; cursor: not-allowed; border-color: var(--border, #2b2b40); color: var(--muted, #a1a5b7); background: transparent; }
+.btn-custom:hover:not(:disabled) { background: var(--accent, #a855f7); color: #000; box-shadow: 0 0 15px rgba(168,85,247,.3); }
+.btn-custom:disabled { opacity: 0.5; cursor: not-allowed; border-color: var(--border, #3a2a5e); color: var(--muted, #a99cc4); background: transparent; }
 
 /* Forms */
 .form-label {
-    display: block; font-size: 12px; color: var(--muted, #a1a5b7);
+    display: block; font-size: 12px; color: var(--muted, #a99cc4);
     margin-bottom: 8px; font-family: 'Space Mono', monospace; text-transform: uppercase;
 }
 .form-control-custom {
-    width: 100%; background: rgba(255,255,255,.02); border: 1px solid var(--border, #2b2b40);
+    width: 100%; background: rgba(255,255,255,.02); border: 1px solid var(--border, #3a2a5e);
     color: var(--text, #ffffff); border-radius: 8px; padding: 12px 14px; font-size: 13px;
     transition: all 0.2s; box-sizing: border-box;
 }
-.form-control-custom:focus { outline: none; border-color: var(--accent, #00e5a0); background: rgba(0, 229, 160, 0.03); box-shadow: 0 0 10px rgba(0,229,160,.1); }
+.form-control-custom:focus { outline: none; border-color: var(--accent, #a855f7); background: rgba(168, 85, 247, 0.03); box-shadow: 0 0 10px rgba(168,85,247,.1); }
 .form-control-custom::placeholder { color: rgba(255,255,255,0.2); }
-.form-control-custom:disabled, .form-control-custom[readonly] { background: rgba(255,255,255,.03); color: #6b7a96; cursor: not-allowed; border-color: rgba(255,255,255,.05); }
+.form-control-custom:disabled, .form-control-custom[readonly] { background: rgba(255,255,255,.03); color: #a99cc4; cursor: not-allowed; border-color: rgba(255,255,255,.05); }
 
-select.form-control-custom option { background: #1e1e2d; color: #fff; }
+select.form-control-custom option { background: #1d1235; color: #fff; }
 
 .badge-neon {
-    background: rgba(0,229,160,0.1); color: var(--accent, #00e5a0);
-    border: 1px solid rgba(0,229,160,0.3); padding: 2px 8px; border-radius: 99px;
+    background: rgba(168,85,247,0.1); color: var(--accent, #a855f7);
+    border: 1px solid rgba(168,85,247,0.3); padding: 2px 8px; border-radius: 99px;
     font-size: 11px; font-family: 'Space Mono', monospace; display: inline-block;
 }
 .text-danger-custom { color: #ff4d6d; font-size: 11px; margin-top: 6px; display: block; font-family: 'Space Mono', monospace; }
-.text-muted-custom { color: #6b7a96; font-size: 11px; text-transform: none; font-family: 'Poppins', sans-serif; }
+.text-muted-custom { color: #a99cc4; font-size: 11px; text-transform: none; font-family: 'Poppins', sans-serif; }
 </style>
 <?= $this->endSection() ?>
 

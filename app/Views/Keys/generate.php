@@ -4,13 +4,13 @@
 <style>
 /* ===== DARK & NEON THEME ===== */
 :root {
-    --card: #1e1e2d;
-    --border: #2b2b40;
-    --accent: #00e5a0;
+    --card: #1d1235;
+    --border: #3a2a5e;
+    --accent: #a855f7;
     --text: #ffffff;
-    --muted: #a1a5b7;
+    --muted: #a99cc4;
     --danger: #ff4d6d;
-    --bg: #151521;
+    --bg: #0f0820;
 }
 
 body {
@@ -71,8 +71,8 @@ body {
     transition: all 0.2s; box-sizing: border-box;
 }
 .form-control-custom:focus {
-    outline: none; border-color: var(--accent); background: rgba(0, 229, 160, 0.03);
-    box-shadow: 0 0 10px rgba(0,229,160,.1);
+    outline: none; border-color: var(--accent); background: rgba(168, 85, 247, 0.03);
+    box-shadow: 0 0 10px rgba(168,85,247,.1);
 }
 .form-control-custom::placeholder { color: rgba(255,255,255,0.2); }
 .form-control-custom:disabled, .form-control-custom[readonly] {
@@ -89,10 +89,10 @@ select.form-control-custom option { background: var(--card); color: #fff; }
 .form-check-input:checked {
     background-color: var(--accent);
     border-color: var(--accent);
-    box-shadow: 0 0 8px rgba(0, 229, 160, 0.4);
+    box-shadow: 0 0 8px rgba(168, 85, 247, 0.4);
 }
 .form-check-input:focus {
-    box-shadow: 0 0 0 3px rgba(0, 229, 160, 0.25);
+    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.25);
 }
 .form-check-label {
     color: var(--text);
@@ -107,16 +107,16 @@ select.form-control-custom option { background: var(--card); color: #fff; }
     transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     text-decoration: none; font-family: 'Space Mono', monospace;
 }
-.btn-icon:hover { color: var(--accent); border-color: var(--accent); background: rgba(0,229,160,0.1); }
+.btn-icon:hover { color: var(--accent); border-color: var(--accent); background: rgba(168,85,247,0.1); }
 
 .btn-custom {
-    background: rgba(0, 229, 160, 0.1); color: var(--accent);
+    background: rgba(168, 85, 247, 0.1); color: var(--accent);
     border: 1px solid var(--accent); padding: 14px; border-radius: 8px;
     font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s;
     width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;
     font-family: 'Space Mono', monospace; text-transform: uppercase; letter-spacing: 1px;
 }
-.btn-custom:hover { background: var(--accent); color: #000; box-shadow: 0 0 15px rgba(0,229,160,.3); }
+.btn-custom:hover { background: var(--accent); color: #000; box-shadow: 0 0 15px rgba(168,85,247,.3); }
 
 /* Tips Area Typography */
 .info-text {
@@ -157,7 +157,7 @@ select.form-control-custom option { background: var(--card); color: #fff; }
 .modal-hr { height: 1px; background: var(--border); margin: 16px 0; }
 .keys-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-family: 'Space Mono', monospace; font-size: 12px; color: var(--muted); }
 .keys-box {
-    background: #0d0d14; color: var(--accent); border: 1px solid var(--border);
+    background: #0a0614; color: var(--accent); border: 1px solid var(--border);
     border-radius: 8px; padding: 14px; font-family: 'Space Mono', monospace;
     min-height: 60px; max-height: 120px; overflow: auto; white-space: pre-wrap; font-size: 14px;
     box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);

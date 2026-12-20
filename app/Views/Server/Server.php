@@ -24,13 +24,13 @@ $ModFeatureStatus = mysqli_fetch_assoc($result3);
 <style>
 /* ===== DARK & NEON THEME ===== */
 :root {
-    --card: #1e1e2d;
-    --border: #2b2b40;
-    --accent: #00e5a0;
+    --card: #1d1235;
+    --border: #3a2a5e;
+    --accent: #a855f7;
     --text: #ffffff;
-    --muted: #a1a5b7;
+    --muted: #a99cc4;
     --danger: #ff4d6d;
-    --bg: #151521;
+    --bg: #0f0820;
 }
 
 body {
@@ -93,8 +93,8 @@ body {
     transition: all 0.2s; box-sizing: border-box; margin-bottom: 20px;
 }
 .form-control-custom:focus {
-    outline: none; border-color: var(--accent); background: rgba(0, 229, 160, 0.03);
-    box-shadow: 0 0 10px rgba(0,229,160,.1);
+    outline: none; border-color: var(--accent); background: rgba(168, 85, 247, 0.03);
+    box-shadow: 0 0 10px rgba(168,85,247,.1);
 }
 .form-control-custom::placeholder { color: rgba(255,255,255,0.2); }
 textarea.form-control-custom { min-height: 100px; resize: vertical; }
@@ -112,7 +112,7 @@ textarea.form-control-custom { min-height: 100px; resize: vertical; }
     left: 3px; bottom: 3px; background: var(--muted); 
     transition: .3s; border-radius: 50%; 
 }
-.switch input:checked + .slider { background: rgba(0,229,160,0.15); border-color: var(--accent); }
+.switch input:checked + .slider { background: rgba(168,85,247,0.15); border-color: var(--accent); }
 .switch input:checked + .slider:before { 
     transform: translateX(22px); background: var(--accent); 
     box-shadow: 0 0 10px var(--accent); 
@@ -140,13 +140,13 @@ textarea.form-control-custom { min-height: 100px; resize: vertical; }
 
 /* Action Button */
 .btn-custom {
-    background: rgba(0, 229, 160, 0.1); color: var(--accent);
+    background: rgba(168, 85, 247, 0.1); color: var(--accent);
     border: 1px solid var(--accent); padding: 12px; border-radius: 8px;
     font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s;
     width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;
     font-family: 'Space Mono', monospace; text-transform: uppercase; letter-spacing: 1px;
 }
-.btn-custom:hover { background: var(--accent); color: #000; box-shadow: 0 0 15px rgba(0,229,160,.3); }
+.btn-custom:hover { background: var(--accent); color: #000; box-shadow: 0 0 15px rgba(168,85,247,.3); }
 
 /* Spacing fix for bootstrap row */
 .mb-4-custom { margin-bottom: 24px; }

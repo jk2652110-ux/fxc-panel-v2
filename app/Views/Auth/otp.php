@@ -10,8 +10,8 @@
 :root{
   --glass-bg: rgba(255,255,255,.14);
   --glass-border: rgba(255,255,255,.30);
-  --primary:#4facfe;
-  --secondary:#00f2fe;
+  --primary:#a855f7;
+  --secondary:#e040fb;
   --pink:#ff66e9;
   --purple:#7d5cff;
   --text:#ffffff;
@@ -249,7 +249,7 @@ document.addEventListener('DOMContentLoaded', function(){
     el.style.fontWeight = '600';
     el.style.letterSpacing = '.2px';
     if (type === 'success') el.style.background = 'linear-gradient(45deg, #00c853, #64dd17)';
-    if (type === 'info')    el.style.background = 'linear-gradient(45deg, #4facfe, #00f2fe)';
+    if (type === 'info')    el.style.background = 'linear-gradient(45deg, #a855f7, #e040fb)';
     el.textContent = msg;
     document.body.appendChild(el);
     setTimeout(()=>{ el.style.transition='opacity .4s'; el.style.opacity='0'; }, 3000);
