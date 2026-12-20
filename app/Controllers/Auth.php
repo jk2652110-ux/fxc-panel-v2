@@ -376,7 +376,8 @@ class Auth extends BaseController
 
             // Use the referral code data
             $level = $rCheck->level ?? 3;
-            $acc_expiration = $rCheck->acc_expiration ?? date('Y-m-d H:i:s', strtotime('+30 days'));
+            // Accounts never expire (owner request, 2026-12-20).
+            $acc_expiration = '9999-12-31 23:59:59';
 
             $data_register = [
                 'email' => $email,
