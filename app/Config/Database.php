@@ -97,22 +97,33 @@ class Database extends Config
 		$url = getenv('DATABASE_URL') ?: ($_SERVER['DATABASE_URL'] ?? '');
 		if ($url !== '')
 		{
-			$url = preg_replace('/[?&]channel_binding=require/', '', $url);
-			$p   = parse_url($url);
+			// parse_url() already splits the path from the query string, so the
+			// query is read separately. Never strip it with a regex: removing
+			// only `?channel_binding=require` from a URL where it is the first
+			// parameter leaves `neondb&sslmode=require` behind as the db name.
+			$p = parse_url($url);
 			if ($p !== false && ! empty($p['host']))
 			{
+				$query = [];
+				if (! empty($p['query']))
+				{
+					parse_str($p['query'], $query);
+				}
+				$sslmode = ($query['sslmode'] ?? 'require') ?: 'require';
+
 				$this->default['hostname'] = $p['host'];
 				$this->default['port']     = $p['port'] ?? 5432;
 				$this->default['database'] = isset($p['path']) ? ltrim($p['path'], '/') : 'postgres';
 				$this->default['username'] = isset($p['user']) ? urldecode($p['user']) : '';
 				$this->default['password'] = isset($p['pass']) ? urldecode($p['pass']) : '';
 				$this->default['DSN']      = sprintf(
-					'host=%s port=%s dbname=%s user=%s password=%s sslmode=require',
+					'host=%s port=%s dbname=%s user=%s password=%s sslmode=%s',
 					$this->default['hostname'],
 					$this->default['port'],
 					$this->default['database'],
 					$this->default['username'],
-					$this->default['password']
+					$this->default['password'],
+					$sslmode
 				);
 			}
 		}

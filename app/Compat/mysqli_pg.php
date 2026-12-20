@@ -229,18 +229,24 @@ function zx_pg_config(): array
         // Last-resort fallback for local testing.
         $url = 'postgresql://postgres@127.0.0.1:5432/postgres';
     }
-    // PDO pgsql does not understand ?channel_binding=... — strip query noise.
-    $url = preg_replace('/[?&]channel_binding=require/', '', $url);
-    $p   = parse_url($url);
+    // parse_url() already separates the path from the query string, so the
+    // query is read on its own. Do NOT strip `?channel_binding=require` with a
+    // regex: when it is the first parameter the rest of the query (`&sslmode=…`)
+    // gets glued onto the database name and every connection fails.
+    $p = parse_url($url);
     if ($p === false || empty($p['host'])) {
         throw new mysqli_sql_exception('Invalid DATABASE_URL');
+    }
+    $query = [];
+    if (! empty($p['query'])) {
+        parse_str($p['query'], $query);
     }
     $dbname = isset($p['path']) ? ltrim($p['path'], '/') : 'postgres';
     $port   = $p['port'] ?? 5432;
     $user   = isset($p['user']) ? urldecode($p['user']) : '';
     $pass   = isset($p['pass']) ? urldecode($p['pass']) : '';
     // Neon requires TLS; harmless for localhost.
-    $sslmode = (str_contains($url, 'sslmode=disable')) ? 'disable' : 'require';
+    $sslmode = ($query['sslmode'] ?? 'require') ?: 'require';
     $dsn = sprintf('pgsql:host=%s;port=%s;dbname=%s;sslmode=%s', $p['host'], $port, $dbname, $sslmode);
     return [$dsn, $user, $pass];
 }
