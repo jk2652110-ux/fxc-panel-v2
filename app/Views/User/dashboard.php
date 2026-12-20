@@ -491,7 +491,8 @@ function dur_label($h) {
             </div>
 
             <div class="nx-tip" style="margin-top:11px;font-size:11.5px;color:#a99cc4">
-                Referral codes decide the level, balance and expiry of new accounts. All new signups never expire.
+                Referral codes decide the level, balance, expiry and device count of new accounts.
+                One code can be used on as many devices as set (Lifetime = never expires).
             </div>
         </div>
     </div>

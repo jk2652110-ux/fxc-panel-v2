@@ -363,8 +363,12 @@ class Auth extends BaseController
             return redirect()->back()->withInput()->with('msgDanger', 'Invalid referral code. Please try again.');
         }
 
-        if ($rCheck->used_by) {
-            return redirect()->back()->withInput()->with('msgDanger', "Referral code has already been used.");
+        // DEVICE: one referral is valid for N devices (N registrations)
+        $maxDevices = max(1, (int) ($rCheck->max_devices ?? 1));
+        $usedCount  = (int) ($rCheck->used_count ?? 0);
+        if ($usedCount >= $maxDevices) {
+            return redirect()->back()->withInput()->with('msgDanger',
+                "Referral code has already been used on all {$maxDevices} device" . ($maxDevices > 1 ? 's' : '') . ".");
         }
 
         $db = \Config\Database::connect();
@@ -376,8 +380,11 @@ class Auth extends BaseController
 
             // Use the referral code data
             $level = $rCheck->level ?? 3;
-            // Accounts never expire (owner request, 2026-12-20).
-            $acc_expiration = '9999-12-31 23:59:59';
+            // Account lifetime comes from the referral (Lifetime = 9999-12-31, never expires).
+            $acc_expiration = $rCheck->acc_expiration ?: '9999-12-31 23:59:59';
+            if (strtotime((string) $acc_expiration) === false) {
+                $acc_expiration = '9999-12-31 23:59:59';
+            }
 
             $data_register = [
                 'email' => $email,

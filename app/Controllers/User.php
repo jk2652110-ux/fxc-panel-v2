@@ -29,6 +29,8 @@ class User extends BaseController
            15 => '15 Days',
            30 => '30 Days',
            60 => '60 Days',
+           365 => '1 Year',
+           9999 => 'Lifetime',
         ];
 
         $this->accLevel = [
@@ -86,11 +88,15 @@ class User extends BaseController
         $saldo       = $this->request->getPost('set_saldo');
         $user_expire = $this->request->getPost('accExpire');
         $accLevel1   = $this->request->getPost('accLevel');
+        $maxDevices  = $this->request->getPost('max_devices');
 
         // Enforce: Level 2 can only create Reseller
         if ($this->user && (int)$this->user->level === 2) { $accLevel1 = 3; }
 
-        $accExpire = $this->time::now()->addDays($user_expire);
+        // Lifetime (9999) -> hard never-expire date; otherwise now + N days
+        $accExpire = ((int) $user_expire >= 9999)
+            ? '9999-12-31 23:59:59'
+            : $this->time::now()->addDays((int) $user_expire);
         $form_rules = [
             'set_saldo' => [
                 'label'  => 'saldo',
@@ -99,8 +105,16 @@ class User extends BaseController
             ],
             'accExpire' => [
                 'label'  => 'Account Expiration',
-                'rules'  => 'required|numeric|max_length[2]|greater_than_equal_to[1]',
+                'rules'  => 'required|numeric|max_length[4]|greater_than_equal_to[1]',
                 'errors' => ['greater_than_equal_to' => 'Invalid Days, cannot set to expired.']
+            ],
+            'max_devices' => [
+                'label'  => 'DEVICE',
+                'rules'  => 'required|integer|greater_than_equal_to[1]|less_than_equal_to[9999]',
+                'errors' => [
+                    'greater_than_equal_to' => 'DEVICE must be at least 1.',
+                    'less_than_equal_to'    => 'DEVICE cannot exceed 9999.',
+                ]
             ]
         ];
 
@@ -115,6 +129,7 @@ class User extends BaseController
                 'Referral'       => $code,
                 'level'          => $accLevel1,
                 'set_saldo'      => ($saldo < 1 ? 0 : $saldo),
+                'max_devices'    => max(1, (int) ($maxDevices ?: 1)),
                 'created_by'     => session('unames'),
                 'acc_expiration' => $accExpire
             ];

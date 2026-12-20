@@ -187,6 +187,16 @@ code {
             </div>
             <div class="panel-body">
                 <?= form_open() ?>
+                    <label class="form-label">DEVICE</label>
+                    <div class="input-group mb-3">
+                        <span class="input-group-text"><i class="bi bi-phone"></i></span>
+                        <input type="number" class="form-control-custom" name="max_devices" id="max_devices" min="1" max="9999" value="<?= old('max_devices', 1) ?>">
+                    </div>
+                    <div class="form-text" style="margin-top:-8px; margin-bottom:14px;">Kitne devices (registrations) par ye referral use ho sakta hai.</div>
+                    <?php if ($validation->hasError('max_devices')) : ?>
+                        <div class="invalid-feedback mb-3" style="margin-top: -10px;"><?= $validation->getError('max_devices') ?></div>
+                    <?php endif; ?>
+
                     <label class="form-label">SET SALDO AMOUNT</label>
                     <div class="input-group mb-3">
                         <span class="input-group-text"><i class="bi bi-coin"></i></span>
@@ -198,7 +208,7 @@ code {
 
                     <div class="mb-3">
                         <label for="accExpire" class="form-label">ACCOUNT EXPIRATION</label>
-                        <?= form_dropdown(['class' => 'form-select form-control-custom', 'name' => 'accExpire', 'id' => 'accExpire'], $accExpire, old('accExpire') ?: '') ?>
+                        <?= form_dropdown(['class' => 'form-select form-control-custom', 'name' => 'accExpire', 'id' => 'accExpire'], $accExpire, old('accExpire') ?: 9999) ?>
                         <?php if ($validation->hasError('accExpire')) : ?>
                             <div class="invalid-feedback"><?= $validation->getError('accExpire') ?></div>
                         <?php endif; ?>
@@ -240,6 +250,7 @@ code {
                                     <th>REFERRAL</th>
                                     <th>HASHED</th>
                                     <th>SALDO</th>
+                                    <th>DEVICE</th>
                                     <th>LEVEL</th>
                                     <th>EXPIRATION</th>
                                     <th>USED BY</th>
@@ -253,6 +264,9 @@ code {
                                         <td><code><?= $c->Referral ?></code></td>
                                         <td><code><?= substr($c->code, 1, 15) ?>...</code></td>
                                         <td style="color:var(--accent); font-family:'Space Mono', monospace;">₹<?= $c->set_saldo ?></td>
+                                        <td style="font-family:'Space Mono', monospace; color: <?= ((int)($c->used_count ?? 0) >= (int)($c->max_devices ?? 1)) ? 'var(--danger)' : 'var(--info)' ?>;">
+                                            <?= (int) ($c->used_count ?? 0) ?>/<?= (int) ($c->max_devices ?? 1) ?> <?= (int) ($c->max_devices ?? 1) === 1 ? 'Device' : 'Devices' ?>
+                                        </td>
                                         <td><?= $c->level ?></td>
                                         <td style="font-size: 12px; color: var(--muted); font-family: 'Space Mono', monospace;"><?= $c->acc_expiration ?></td>
                                         <td style="color: <?= $c->used_by ? 'var(--info)' : 'var(--muted)' ?>;"><?= $c->used_by ?: '—' ?></td>
