@@ -1,9 +1,19 @@
 <?= $this->section('content') ?>
 <?php session()->start() ?>
+<?php 
+// Handle panel type from URL parameter
+if (isset($_GET['panel'])) {
+    session_start();
+    $_SESSION['panel_type'] = $_GET['panel'];
+} elseif (!isset($_SESSION['panel_type'])) {
+    session_start();
+    $_SESSION['panel_type'] = 'normal';
+}
+?>
 <!-- Panel Type Selector -->
 <div style="text-align: center; margin-bottom: 24px;">
     <small style="color: var(--muted); font-family: 'Space Mono', monospace; letter-spacing: 1px;">
-        Panel Mode: <span id="panelModeDisplay" style="color: var(--accent); font-weight: 700;">Normal Panel</span>
+        Panel Mode: <span id="panelModeDisplay" style="color: var(--accent); font-weight: 700;"><?= htmlspecialchars($_SESSION['panel_type'] ?? 'Normal Panel') ?></span>
         <a href="?panel=sdk" style="color: var(--accent); margin-left: 12px; text-decoration: underline;">SDK Panel</a>
         <a href="?panel=normal" style="color: var(--muted); margin-left: 12px; text-decoration: underline;">Normal Panel</a>
     </small>
