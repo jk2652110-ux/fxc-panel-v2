@@ -343,8 +343,6 @@ body:has(.bottom-nav) footer { display: none; }
         </svg>
         <span>
             <b><?= BASE_NAME ?></b>
-            <span class="brand-sub">Secure Panel Access</span>
-        </span>
     </a>
 
     <?php if (isset($user) && !empty($user->expiration_date)): ?>
@@ -385,6 +383,14 @@ body:has(.bottom-nav) footer { display: none; }
         <div class="who">SIGNED IN AS</div>
         <div class="name"><?= esc($user->username ?? 'User') ?></div>
         <span class="badge-role"><i class="bi bi-person-badge me-2"></i><?= getLevel($user->level) ?></span>
+    </div>
+    <!-- Panel Type Selector for admins -->
+    <div class="menu-section" style="padding: 10px 20px 4px;">
+        <small style="color: var(--muted); font-family: 'Space Mono', monospace; letter-spacing: 1px; text-transform: uppercase;">Panel Type:</small>
+        <select id="adminPanelType" style="width: 100%; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); border-radius: 6px; padding: 6px; color: var(--text); font-family: 'Space Mono', monospace; font-size: 9px;">
+            <option value="normal" <?= session('panel_type') != 'sdk' ? 'selected' : '' ?>>Normal</option>
+            <option value="sdk" <?= session('panel_type') == 'sdk' ? 'selected' : '' ?>>SDK</option>
+        </select>
     </div>
     <?php endif; ?>
 
