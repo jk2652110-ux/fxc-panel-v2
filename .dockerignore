@@ -1,0 +1,21 @@
+.git
+.gitignore
+.idea
+.artifacts
+.env
+node_modules
+*.log
+writable/cache/*
+writable/session/*
+writable/logs/*
+log.txt
+error_log
+bot_errors.log
+# Any stray env file (the panel ships app/Controllers/.env and uploads/.env,
+# which the modified vendor DotEnv would otherwise load with old credentials).
+.env
+**/.env
+app/Controllers/.env
+uploads/.env
+KeyGenerateBot/*OLD*
+KeyGenerateBot/*.zip

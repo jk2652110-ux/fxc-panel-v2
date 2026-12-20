@@ -1,0 +1,22 @@
+.env
+.idea/
+.artifacts/
+*.log
+log.txt
+error_log
+bot_errors.log
+writable/cache/*
+writable/session/*
+writable/logs/*
+!writable/cache/index.html
+!writable/session/index.html
+!writable/logs/index.html
+KeyGenerateBot/bots.json
+KeyGenerateBot/hosted_bots/
+KeyGenerateBot/logs/
+# Local backups / archives that contain the old hard-coded secrets
+KeyGenerateBot/*OLD*
+KeyGenerateBot/*.zip
+KeyGenerateBot/bot_errors.log
+# Stray CI env files (contain old credentials)
+**/.env
